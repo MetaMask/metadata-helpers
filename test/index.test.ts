@@ -31,10 +31,10 @@ describe("Metadata", () => {
       message: bytesToHex(keccak_256(utf8ToBytes(Date.now().toString()))),
     });
     const params = storage.generateMetadataParams(randomMessage, privKeyBytes);
-    await storage.setMetadata(params, "metadata-test");
+    await storage.setMetadata(params, "test");
 
     // Get and verify metadata
-    const message = await storage.getMetadata(storage.generatePubKeyParams(privKeyBytes), "metadata-test");
+    const message = await storage.getMetadata(storage.generatePubKeyParams(privKeyBytes), "test");
     expect(message).toBe(randomMessage);
   });
 
